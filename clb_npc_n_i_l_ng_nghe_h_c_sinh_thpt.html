@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLB NPC – Nguyen Gia Thieu Psychology Club</title>
+  <link rel="icon" type="image/jpeg" href="IMG_2371.jpg" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Phông chữ Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDFBF7',
+            stageRed: {
+              DEFAULT: '#B91C1C',
+              dark: '#991B1B',
+              soft: '#FEE2E2'
+            },
+            charcoal: {
+              DEFAULT: '#171717',
+              light: '#262626'
+            },
+            warmGold: '#FEF3C7'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Viền rèm rạp xiếc sọc đỏ - kem */
+    .circus-stripe-top {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #B91C1C 0px,
+        #B91C1C 28px,
+        #FEF3C7 28px,
+        #FEF3C7 56px
+      );
+    }
+
+    .circus-stripe-subtle {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(185, 28, 28, 0.035) 0px,
+        rgba(185, 28, 28, 0.035) 16px,
+        transparent 16px,
+        transparent 32px
+      );
+    }
+
+    /* Hiệu ứng lơ lửng nhẹ cho minh họa chú hề & lá bài */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(8px) rotate(-2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    .animate-float-reverse {
+      animation: floatReverse 5s ease-in-out infinite;
+    }
+
+    /* Chuyển bước mượt mà cho khu vực giãi bày */
+    .step-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .step-panel.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hiệu ứng mở rộng FAQ */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease-out;
+    }
+    .faq-item.open .faq-content {
+      max-height: 320px;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-stageRed selection:text-white">
+
+  <!-- Dải rèm rạp xiếc trên cùng -->
+  <div class="h-2 w-full circus-stripe-top"></div>
+
+  <!-- 1. NAVBAR CỐ ĐỊNH -->
+  <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-charcoal/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Logo CLB NPC -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-full bg-charcoal overflow-hidden border-2 border-stageRed/40 shadow-sm group-hover:border-stageRed group-hover:scale-105 transition-all duration-300 shrink-0">
+          <img
+            src="IMG_2371.jpg"
+            alt="Logo CLB NPC"
+            class="w-full h-full object-cover"
+            onerror="this.onerror=null; this.src='https://placehold.co/88x88/171717/FEF3C7?text=NPC';"
+          />
+        </div>
+        <div class="leading-tight">
+          <span class="font-serif font-bold text-xl tracking-wide text-charcoal block">CLB NPC</span>
+          <span class="text-[11px] font-medium text-stageRed tracking-wider uppercase block">Không gian lắng nghe</span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/80">
+        <a href="#loi-ich" class="hover:text-stageRed transition-colors">Lợi ích</a>
+        <a href="#giai-bay" class="hover:text-stageRed transition-colors">Gửi nỗi lòng</a>
+        <a href="#faq" class="hover:text-stageRed transition-colors">FAQ</a>
+        <a href="#lien-he" class="hover:text-stageRed transition-colors">Liên hệ</a>
+      </nav>
+
+      <!-- CTA + Nút mở menu Mobile -->
+      <div class="flex items-center gap-3">
+        <a href="#giai-bay" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-stageRed text-white text-sm font-semibold shadow-sm hover:bg-stageRed-dark hover:-translate-y-0.5 transition-all">
+          <span>Bày tỏ ngay</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          </svg>
+        </a>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Mở menu" class="md:hidden p-2 rounded-xl border border-charcoal/15 text-charcoal hover:bg-warmGold/50 transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-charcoal/10 bg-white px-4 py-4 space-y-2 shadow-lg">
+      <a href="#loi-ich" class="block px-3 py-2.5 rounded-xl font-medium hover:bg-cream text-charcoal">Lợi ích</a>
+      <a href="#giai-bay" class="block px-3 py-2.5 rounded-xl font-medium hover:bg-cream text-charcoal">Gửi nỗi lòng</a>
+      <a href="#faq" class="block px-3 py-2.5 rounded-xl font-medium hover:bg-cream text-charcoal">FAQ</a>
+      <a href="#lien-he" class="block px-3 py-2.5 rounded-xl font-medium hover:bg-cream text-charcoal">Liên hệ</a>
+      <a href="#giai-bay" class="block text-center px-4 py-2.5 rounded-full bg-stageRed text-white font-semibold mt-2">Bày tỏ ngay</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 2. HERO SECTION -->
+    <section class="relative overflow-hidden circus-stripe-subtle py-14 sm:py-20 lg:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Cột nội dung -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-warmGold border border-stageRed/20 text-stageRed text-xs sm:text-sm font-semibold">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+            </svg>
+            <span>Nguyen Gia Thieu Psychology Club</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[52px] font-bold text-charcoal leading-[1.15]">
+            Không cần phải <span class="text-stageRed italic">gồng mình</span> nữa,<br class="hidden sm:inline" /> ở đây luôn có người lắng nghe bạn.
+          </h1>
+
+          <p class="text-base sm:text-lg text-charcoal/75 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            Áp lực điểm số, kỳ vọng từ gia đình, hay những xáo trộn trong tình bạn… Bạn không cần phải tự mình gánh hết những lo âu thường ngày. <strong>CLB NPC</strong> là nơi bạn có thể sẻ chia mọi điều khó nói một cách nhẹ nhàng và an toàn nhất.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#giai-bay" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-stageRed text-white font-semibold shadow-md shadow-stageRed/20 hover:bg-stageRed-dark hover:-translate-y-0.5 transition-all text-center">
+              Gửi lời nhắn ẩn danh
+            </a>
+            <a href="#loi-ich" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-charcoal font-semibold border border-charcoal/20 hover:border-charcoal hover:bg-warmGold/30 transition-all text-center">
+              Tìm hiểu thêm
+            </a>
+          </div>
+
+          <div class="pt-3 flex items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-charcoal/60">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Hoàn toàn miễn phí</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-stageRed"></span>
+              <span>Ẩn danh 100%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột minh họa chú hề & rạp xiếc (SVG) -->
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="relative w-full max-w-md aspect-square rounded-[2rem] bg-white border border-charcoal/10 shadow-xl p-6 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_#FEF3C7_0%,_#FDFBF7_58%,_#FEE2E2_100%)] opacity-80"></div>
+
+            <!-- Rèm rạp xiếc -->
+            <svg class="absolute top-0 left-0 w-full h-24 text-stageRed/90 pointer-events-none" viewBox="0 0 400 90" preserveAspectRatio="none" fill="currentColor">
+              <path d="M0,0 L400,0 L400,20 Q350,65 300,25 Q250,65 200,25 Q150,65 100,25 Q50,65 0,20 Z" />
+            </svg>
+
+            <!-- Sợi chỉ đỏ -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 400" fill="none">
+              <path d="M-20,320 C90,260 110,120 200,190 C290,260 310,110 420,80" stroke="#B91C1C" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.65" />
+              <path d="M40,380 C150,330 250,340 360,260" stroke="#B91C1C" stroke-width="1.8" opacity="0.4" />
+            </svg>
+
+            <!-- Lá bài bay trái -->
+            <div class="absolute top-16 left-6 w-12 h-16 rounded-lg bg-white border-2 border-charcoal/80 shadow-md flex flex-col items-center justify-between p-1.5 animate-float-reverse">
+              <span class="text-[10px] font-bold text-stageRed self-start">A</span>
+              <span class="text-stageRed text-lg leading-none">♥</span>
+              <span class="text-[10px] font-bold text-stageRed self-end rotate-180">A</span>
+            </div>
+
+            <!-- Lá bài bay phải -->
+            <div class="absolute bottom-12 right-6 w-12 h-16 rounded-lg bg-white border-2 border-charcoal/80 shadow-md flex flex-col items-center justify-between p-1.5 animate-float">
+              <span class="text-[10px] font-bold text-charcoal self-start">J</span>
+              <span class="text-charcoal text-lg leading-none">♠</span>
+              <span class="text-[10px] font-bold text-charcoal self-end rotate-180">J</span>
+            </div>
+
+            <!-- Chú hề Jester & mặt nạ SVG -->
+            <svg class="relative z-10 w-64 h-64 sm:w-72 sm:h-72 animate-float" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ngôi sao 4 cánh -->
+              <path d="M48 72L52 84L64 88L52 92L48 104L44 92L32 88L44 84L48 72Z" fill="#B91C1C" />
+              <path d="M212 105L215 113L223 116L215 119L212 127L209 119L201 116L209 113L212 105Z" fill="#171717" />
+
+              <!-- Mặt nạ phụ phía sau -->
+              <g transform="translate(150, 95) rotate(12)">
+                <path d="M0 10C0 4 12 0 28 0C44 0 56 4 56 10V36C56 54 42 68 28 68C14 68 0 54 0 36V10Z" fill="#262626" stroke="#171717" stroke-width="2.5" />
+                <path d="M12 28C15 24 20 24 23 28" stroke="#FDFBF7" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M33 28C36 24 41 24 44 28" stroke="#FDFBF7" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M18 48C22 42 34 42 38 48" stroke="#FEF3C7" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Mũ chú hề 2 sừng -->
+        <!-- Cột minh họa logo & rạp xiếc -->
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="group relative w-full max-w-md aspect-square rounded-[2rem] bg-white border-2 border-stageRed/20 shadow-xl p-4 sm:p-5 flex items-center justify-center overflow-hidden hover:shadow-2xl hover:border-stageRed/40 transition-all duration-500">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_#FEF3C7_0%,_#FDFBF7_58%,_#FEE2E2_100%)] opacity-85"></div>
+
+            <!-- Rèm rạp xiếc -->
+            <svg class="absolute top-0 left-0 w-full h-20 text-stageRed/90 pointer-events-none z-10" viewBox="0 0 400 90" preserveAspectRatio="none" fill="currentColor">
+              <path d="M0,0 L400,0 L400,20 Q350,65 300,25 Q250,65 200,25 Q150,65 100,25 Q50,65 0,20 Z" />
+            </svg>
+
+            <!-- Ảnh logo chính IMG_2371.jpg -->
+            <div class="relative z-10 w-full h-full rounded-[1.5rem] overflow-hidden border-2 border-stageRed/30 shadow-lg bg-charcoal mt-4 animate-float">
+              <img
+                src="IMG_2371.jpg"
+                alt="Nguyen Gia Thieu Psychology Club - CLB NPC"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x600/171717/FEF3C7?text=CLB+NPC';"
+              />
+            </div>
+
+            <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 bg-charcoal/95 text-warmGold text-xs font-medium px-4 py-1.5 rounded-full whitespace-nowrap shadow-md border border-warmGold/20">
+              Mọi cảm xúc đều có quyền cất tiếng
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 3 THẺ LỢI ÍCH -->
+    <section id="loi-ich" class="py-16 sm:py-24 bg-white border-y border-charcoal/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <span class="text-stageRed font-semibold text-sm uppercase tracking-wider">Vì sao chọn CLB NPC?</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Một khoảng lặng bình yên dành riêng cho bạn</h2>
+          <p class="text-charcoal/70">Dù bạn đang mệt mỏi vì bài vở hay chỉ muốn tìm một người chịu khó ngồi nghe, chúng mình ở đây vì bạn.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Thẻ 1 -->
+          <div class="group bg-cream rounded-3xl p-8 border border-charcoal/10 hover:border-stageRed/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div class="w-14 h-14 rounded-2xl bg-stageRed-soft text-stageRed flex items-center justify-center mb-6 group-hover:bg-stageRed group-hover:text-white transition-colors">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-charcoal mb-3">Lắng nghe không phán xét</h3>
+            <p class="text-charcoal/70 leading-relaxed">
+              Dù bạn vui, buồn, cáu gắt hay rối bời chẳng rõ lý do, mọi cảm xúc đều được tôn trọng tuyệt đối. Không có câu chuyện nào là “nhỏ nhặt” cả.
+            </p>
+          </div>
+
+          <!-- Thẻ 2 -->
+          <div class="group bg-cream rounded-3xl p-8 border border-charcoal/10 hover:border-stageRed/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div class="w-14 h-14 rounded-2xl bg-warmGold text-charcoal flex items-center justify-center mb-6 group-hover:bg-charcoal group-hover:text-warmGold transition-colors">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-charcoal mb-3">Bảo mật &amp; Tùy chọn ẩn danh</h3>
+            <p class="text-charcoal/70 leading-relaxed">
+              Bạn toàn quyền chọn để lại tên hay giữ bí mật hoàn toàn. Mọi tâm sự đều được giữ kín để bạn luôn cảm thấy an tâm khi chia sẻ.
+            </p>
+          </div>
+
+          <!-- Thẻ 3 -->
+          <div class="group bg-cream rounded-3xl p-8 border border-charcoal/10 hover:border-stageRed/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+            <div class="w-14 h-14 rounded-2xl bg-stageRed-soft text-stageRed flex items-center justify-center mb-6 group-hover:bg-stageRed group-hover:text-white transition-colors">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-charcoal mb-3">Luôn có người đồng hành</h3>
+            <p class="text-charcoal/70 leading-relaxed">
+              Những người thành viên tận tuỵ, sẵn sàng lắng nghe của CLB luôn đọc và phản hồi từng lời nhắn bằng sự chân thành và thấu cảm.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KHU VỰC GIÃI BÀY TƯƠNG TÁC 4 BƯỚC -->
+    <section id="giai-bay" class="py-16 sm:py-24 circus-stripe-subtle">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10 space-y-2">
+          <span class="text-stageRed font-semibold text-sm uppercase tracking-wider">Hộp thư tâm sự</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Gửi nỗi lòng của bạn</h2>
+          <p class="text-charcoal/70">Thư thả hít thở sâu và chia sẻ theo tốc độ của riêng bạn.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-xl border border-charcoal/10 overflow-hidden">
+          <!-- Thanh tiến trình -->
+          <div class="bg-cream px-6 sm:px-8 pt-6 pb-5 border-b border-charcoal/10">
+            <div class="flex items-center justify-between text-xs font-semibold text-charcoal/60 mb-2">
+              <span id="stepLabel">Bước 1 / 4: Chào mừng</span>
+              <span id="stepPercent">25%</span>
+            </div>
+            <div class="w-full h-2.5 bg-charcoal/10 rounded-full overflow-hidden">
+              <div id="progressBar" class="h-full bg-stageRed rounded-full transition-all duration-500" style="width: 25%"></div>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-10">
+            <!-- Bước 1: Chào mừng & chọn cảm xúc -->
+            <div id="step-1" class="step-panel active space-y-6">
+              <div class="flex items-start gap-4 bg-warmGold/50 border border-stageRed/15 rounded-2xl p-4 sm:p-5">
+                <div class="w-12 h-12 shrink-0 rounded-full bg-charcoal text-warmGold flex items-center justify-center text-xl shadow-sm">
+                  🤡
+                </div>
+                <div class="text-sm sm:text-base text-charcoal/85 leading-relaxed">
+                  <strong class="text-charcoal block mb-1">Chào bạn, mừng bạn ghé thăm CLB NPC!</strong>
+                  Ngoài kia ồn ào rồi, vào đây bạn có thể thả lỏng đôi vai một chút. Hôm nay tâm trạng của bạn đang thế nào?
+                </div>
+              </div>
+
+              <div>
+                <p class="text-sm font-semibold text-charcoal mb-3">Chọn điều gần nhất với bạn lúc này (có thể chọn nhiều):</p>
+                <div id="moodOptions" class="flex flex-wrap gap-2.5">
+                  <button type="button" class="mood-btn px-4 py-2.5 rounded-full border border-charcoal/15 bg-cream text-sm font-medium text-charcoal hover:border-stageRed transition-all" data-mood="Hơi mệt mỏi">
+                    😮‍💨 Hơi mệt mỏi
+                  </button>
+                  <button type="button" class="mood-btn px-4 py-2.5 rounded-full border border-charcoal/15 bg-cream text-sm font-medium text-charcoal hover:border-stageRed transition-all" data-mood="Áp lực học tập">
+                    📚 Áp lực học tập
+                  </button>
+                  <button type="button" class="mood-btn px-4 py-2.5 rounded-full border border-charcoal/15 bg-cream text-sm font-medium text-charcoal hover:border-stageRed transition-all" data-mood="Chuyện bạn bè/tình cảm">
+                    💔 Chuyện bạn bè / tình cảm
+                  </button>
+                  <button type="button" class="mood-btn px-4 py-2.5 rounded-full border border-charcoal/15 bg-cream text-sm font-medium text-charcoal hover:border-stageRed transition-all" data-mood="Muốn tìm người nói chuyện">
+                    💬 Muốn tìm người nói chuyện
+                  </button>
+                  <button type="button" class="mood-btn px-4 py-2.5 rounded-full border border-charcoal/15 bg-cream text-sm font-medium text-charcoal hover:border-stageRed transition-all" data-mood="Không rõ nữa...">
+                    🌀 Không rõ nữa...
+                  </button>
+                </div>
+              </div>
+
+              <div class="pt-4 flex justify-end">
+                <button type="button" id="toStep2Btn" class="px-8 py-3.5 rounded-full bg-stageRed text-white font-semibold hover:bg-stageRed-dark shadow-md transition-all">
+                  Bắt đầu viết →
+                </button>
+              </div>
+            </div>
+
+            <!-- Bước 2: Viết lời nhắn -->
+            <div id="step-2" class="step-panel space-y-6">
+              <div>
+                <label for="messageInput" class="block text-base font-bold text-charcoal mb-1.5">
+                  Hãy viết bất cứ điều gì đang ở trong lòng bạn…
+                </label>
+                <p class="text-sm text-charcoal/60 mb-3">
+                  Gợi ý: Hôm nay có chuyện gì làm bạn nặng lòng? Bạn đang lo lắng về điều gì nhất?
+                </p>
+                <textarea
+                  id="messageInput"
+                  rows="6"
+                  maxlength="2000"
+                  class="w-full rounded-2xl border border-charcoal/20 bg-cream/60 p-4 text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:ring-2 focus:ring-stageRed/40 focus:border-stageRed transition-all resize-y"
+                  placeholder="Bắt đầu kể từ bất kỳ đâu bạn muốn. Không cần viết đúng chính tả hay văn hay đâu nhé..."
+                ></textarea>
+                <div class="flex items-center justify-between mt-2 gap-3">
+                  <p id="messageError" class="text-sm text-stageRed font-medium hidden">Bạn ơi, hãy viết vài dòng trước khi chuyển sang bước tiếp theo nhé.</p>
+                  <span id="charCount" class="text-xs text-charcoal/50 ml-auto shrink-0">0 / 2000 ký tự</span>
+                </div>
+              </div>
+
+              <div>
+                <p class="text-sm font-semibold text-charcoal mb-3">Bạn muốn CLB NPC phản hồi thế nào?</p>
+                <div class="grid sm:grid-cols-3 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="replyStyle" value="Chỉ cần lắng nghe thôi" class="peer sr-only" checked />
+                    <div class="p-3.5 rounded-2xl border border-charcoal/15 bg-cream text-sm font-medium text-center peer-checked:border-stageRed peer-checked:bg-stageRed-soft peer-checked:text-stageRed-dark transition-all">
+                      Chỉ cần lắng nghe thôi
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="replyStyle" value="Cho mình vài lời khuyên" class="peer sr-only" />
+                    <div class="p-3.5 rounded-2xl border border-charcoal/15 bg-cream text-sm font-medium text-center peer-checked:border-stageRed peer-checked:bg-stageRed-soft peer-checked:text-stageRed-dark transition-all">
+                      Cho mình vài lời khuyên
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="replyStyle" value="Kết nối để trò chuyện thêm" class="peer sr-only" />
+                    <div class="p-3.5 rounded-2xl border border-charcoal/15 bg-cream text-sm font-medium text-center peer-checked:border-stageRed peer-checked:bg-stageRed-soft peer-checked:text-stageRed-dark transition-all">
+                      Kết nối để trò chuyện thêm
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="pt-4 flex items-center justify-between gap-4">
+                <button type="button" class="back-btn px-6 py-3 rounded-full border border-charcoal/20 font-medium text-charcoal hover:bg-cream transition-all" data-target="1">
+                  ← Quay lại
+                </button>
+                <button type="button" id="toStep3Btn" class="px-8 py-3.5 rounded-full bg-stageRed text-white font-semibold hover:bg-stageRed-dark shadow-md transition-all">
+                  Tiếp tục →
+                </button>
+              </div>
+            </div>
+
+            <!-- Bước 3: Thông tin cá nhân (tùy chọn) -->
+            <div id="step-3" class="step-panel space-y-6">
+              <div>
+                <h3 class="text-lg font-bold text-charcoal mb-1">Bạn có muốn để lại thông tin để nhận hồi âm?</h3>
+                <p class="text-sm text-charcoal/65">Đây là bước <strong>hoàn toàn tùy chọn</strong>. Nếu bạn chỉ muốn trút bầu tâm sự rồi thôi, hãy chọn giữ ẩn danh hoàn toàn.</p>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="privacyMode" value="anonymous" class="peer sr-only" checked />
+                  <div class="p-4 rounded-2xl border-2 border-charcoal/10 bg-cream peer-checked:border-stageRed peer-checked:bg-stageRed-soft/50 transition-all">
+                    <span class="font-bold text-charcoal block mb-0.5">🎭 Giữ ẩn danh hoàn toàn</span>
+                    <span class="text-xs text-charcoal/65">Không lưu tên, lớp hay liên hệ nào.</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="privacyMode" value="contactable" class="peer sr-only" />
+                  <div class="p-4 rounded-2xl border-2 border-charcoal/10 bg-cream peer-checked:border-stageRed peer-checked:bg-stageRed-soft/50 transition-all">
+                    <span class="font-bold text-charcoal block mb-0.5">💌 Để lại thông tin nhận hồi âm</span>
+                    <span class="text-xs text-charcoal/65">CLB sẽ phản hồi riêng tư cho bạn.</span>
+                  </div>
+                </label>
+              </div>
+
+              <div id="optionalInfoFields" class="hidden space-y-4 pt-2 border-t border-charcoal/10">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="senderName" class="block text-sm font-medium text-charcoal mb-1">Biệt danh hoặc Tên</label>
+                    <input type="text" id="senderName" placeholder="Ví dụ: Mèo Đen, Lan Anh..." class="w-full rounded-xl border border-charcoal/20 bg-cream/60 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-stageRed/40 focus:border-stageRed" />
+                  </div>
+                  <div>
+                    <label for="senderClass" class="block text-sm font-medium text-charcoal mb-1">Lớp (tùy chọn)</label>
+                    <input type="text" id="senderClass" placeholder="Ví dụ: 11A3" class="w-full rounded-xl border border-charcoal/20 bg-cream/60 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-stageRed/40 focus:border-stageRed" />
+                  </div>
+                </div>
+                <div>
+                  <label for="senderEmail" class="block text-sm font-medium text-charcoal mb-1">Gmail nhận hồi đáp (tùy chọn)</label>
+                  <input type="email" id="senderEmail" placeholder="tenban@gmail.com" class="w-full rounded-xl border border-charcoal/20 bg-cream/60 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-stageRed/40 focus:border-stageRed" />
+                  <p id="senderEmailError" class="text-xs text-stageRed font-medium mt-1.5 hidden"></p>
+                </div>
+                <div>
+                  <label for="senderContact" class="block text-sm font-medium text-charcoal mb-1">Zalo / Instagram / Số điện thoại khác (tùy chọn)</label>
+                  <input type="text" id="senderContact" placeholder="Nhập tài khoản hoặc số điện thoại khác nếu muốn..." class="w-full rounded-xl border border-charcoal/20 bg-cream/60 px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-stageRed/40 focus:border-stageRed" />
+                </div>
+              </div>
+
+              <p class="text-xs text-charcoal/60 bg-cream border border-charcoal/10 rounded-xl px-4 py-2.5">
+                🔒 Yên tâm nhé: lời nhắn của bạn được gửi thẳng đến hộp thư riêng của CLB NPC, không cần bạn phải mở ứng dụng email cá nhân.
+              </p>
+
+              <div class="pt-2 flex items-center justify-between gap-4">
+                <button type="button" class="back-btn px-6 py-3 rounded-full border border-charcoal/20 font-medium text-charcoal hover:bg-cream transition-all" data-target="2">
+                  ← Quay lại
+                </button>
+                <button type="button" id="submitConfessionBtn" class="px-8 py-3.5 rounded-full bg-charcoal text-warmGold font-semibold hover:bg-stageRed hover:text-white shadow-md transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+                  Gửi lời nhắn đi ✨
+                </button>
+              </div>
+              <p id="confessionSubmitError" class="hidden text-sm text-stageRed font-medium text-right"></p>
+            </div>
+
+            <!-- Bước 4: Hoàn thành -->
+            <div id="step-4" class="step-panel text-center space-y-6 py-4">
+              <div class="w-24 h-24 mx-auto rounded-full bg-warmGold/60 border-2 border-stageRed/20 flex items-center justify-center">
+                <svg class="w-14 h-14 text-stageRed" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 36 C20 50, 44 50, 52 36" stroke="#B91C1C" stroke-dasharray="4 3" />
+                  <path d="M32 42 C32 42 16 31 16 20 A9 9 0 0 1 32 15 A9 9 0 0 1 48 20 C48 31 32 42 32 42 Z" fill="#B91C1C" fill-opacity="0.18" />
+                  <circle cx="32" cy="52" r="2.5" fill="#171717" />
+                </svg>
+              </div>
+
+              <div class="space-y-2">
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Cảm ơn bạn đã tin tưởng CLB NPC!</h3>
+                <p class="text-charcoal/70 max-w-md mx-auto leading-relaxed">
+                  Lời nhắn của bạn đã được gửi đi an toàn. Bạn rất dũng cảm khi cho phép bản thân được lắng nghe hôm nay.
+                </p>
+              </div>
+
+              <div class="inline-flex flex-col items-center bg-cream border border-dashed border-stageRed/50 rounded-2xl px-8 py-4">
+                <span class="text-xs font-semibold uppercase tracking-wider text-charcoal/55 mb-1">Mã phiếu của bạn</span>
+                <span id="ticketCode" class="text-2xl font-mono font-bold text-stageRed tracking-widest">NPC-8492</span>
+                <span class="text-xs text-charcoal/50 mt-1">Lưu lại mã này nếu bạn muốn hỏi thăm phản hồi nhé.</span>
+              </div>
+
+              <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button type="button" id="writeAnotherBtn" class="w-full sm:w-auto px-7 py-3 rounded-full bg-stageRed text-white font-semibold hover:bg-stageRed-dark transition-all">
+                  Viết thêm lời nhắn khác
+                </button>
+                <a href="#top" class="w-full sm:w-auto px-7 py-3 rounded-full border border-charcoal/20 font-medium text-charcoal hover:bg-cream transition-all">
+                  Quay về đầu trang
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ DẠNG MỞ RỘNG (ACCORDION) -->
+    <section id="faq" class="py-16 sm:py-24 bg-white border-y border-charcoal/5">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12 space-y-2">
+          <span class="text-stageRed font-semibold text-sm uppercase tracking-wider">Giải đáp băn khoăn</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Câu hỏi thường gặp</h2>
+        </div>
+
+        <div class="space-y-4">
+          <!-- FAQ 1 -->
+          <div class="faq-item rounded-2xl border border-charcoal/10 bg-cream/60 overflow-hidden transition-colors hover:border-stageRed/30">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-charcoal">
+              <span>Thông tin của mình có bị lộ cho giáo viên hay bố mẹ không?</span>
+              <span class="faq-icon text-stageRed text-2xl font-light leading-none transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-content px-6 text-charcoal/75 text-sm sm:text-base leading-relaxed">
+              <div class="pb-5">
+                Tuyệt đối không. Mọi chia sẻ đều được bảo mật trong phạm vi tiếp nhận riêng tư của những người thành viên tận tuỵ, sẵn sàng lắng nghe. Chúng mình không tiết lộ danh tính hay câu chuyện của bạn cho bất kỳ ai khác khi chưa có sự đồng ý từ bạn.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 (Bắt buộc) -->
+          <div class="faq-item rounded-2xl border border-charcoal/10 bg-cream/60 overflow-hidden transition-colors hover:border-stageRed/30">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-charcoal">
+              <span>Bao lâu thì mình sẽ nhận được phản hồi từ CLB?</span>
+              <span class="faq-icon text-stageRed text-2xl font-light leading-none transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-content px-6 text-charcoal/75 text-sm sm:text-base leading-relaxed">
+              <div class="pb-5">
+                Những người thành viên tận tuỵ, sẵn sàng của CLB luôn cố gắng đọc và hồi âm trong vòng <strong>24 đến 48 giờ</strong> kể từ khi nhận được lời nhắn (có thể sớm hơn vào cuối tuần). Nếu bạn gửi lời nhắn ẩn danh không để lại phương thức liên hệ, chúng mình vẫn sẽ đọc kỹ từng dòng và lưu giữ tâm sự của bạn thật trân trọng.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item rounded-2xl border border-charcoal/10 bg-cream/60 overflow-hidden transition-colors hover:border-stageRed/30">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-charcoal">
+              <span>Mình có bắt buộc phải nêu tên thật hoặc lớp không?</span>
+              <span class="faq-icon text-stageRed text-2xl font-light leading-none transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-content px-6 text-charcoal/75 text-sm sm:text-base leading-relaxed">
+              <div class="pb-5">
+                Không bắt buộc đâu nhé! Bạn có thể dùng biệt danh hoặc để trống hoàn toàn phần thông tin cá nhân để giữ ẩn danh 100%.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item rounded-2xl border border-charcoal/10 bg-cream/60 overflow-hidden transition-colors hover:border-stageRed/30">
+            <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-charcoal">
+              <span>Dịch vụ hỗ trợ của CLB có mất phí không?</span>
+              <span class="faq-icon text-stageRed text-2xl font-light leading-none transition-transform duration-300">+</span>
+            </button>
+            <div class="faq-content px-6 text-charcoal/75 text-sm sm:text-base leading-relaxed">
+              <div class="pb-5">
+                Hoàn toàn 0 đồng! CLB NPC được thành lập bởi chính học sinh để mọi bạn học sinh đều có thể tiếp cận sự lắng nghe một cách dễ dàng nhất.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. KHU VỰC LIÊN HỆ -->
+    <section id="lien-he" class="py-16 sm:py-24 bg-cream">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Cột thông tin bên trái -->
+        <div class="lg:col-span-5 space-y-5">
+          <span class="text-stageRed font-semibold text-sm uppercase tracking-wider">Liên hệ</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">Kết nối cùng CLB NPC</h2>
+          <p class="text-charcoal/80 font-medium leading-relaxed">
+            Mọi thông tin xin vui lòng liên hệ:
+          </p>
+
+          <div class="space-y-4 text-sm">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white border border-charcoal/10 flex items-center justify-center text-stageRed shrink-0">📘</div>
+              <div>
+                <strong class="block text-charcoal">Facebook:</strong>
+                <a
+                  href="https://www.facebook.com/profile.php?id=61556005225496"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-stageRed font-medium underline decoration-stageRed/40 hover:decoration-stageRed hover:text-stageRed-dark transition-colors"
+                >
+                  Nguyen Gia Thieu Psychology Club
+                </a>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white border border-charcoal/10 flex items-center justify-center text-stageRed shrink-0">✉️</div>
+              <div>
+                <strong class="block text-charcoal">Email:</strong>
+                <span class="text-charcoal/75 break-all">nguyengiathieupsychologyclub@gmail.com</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white border border-charcoal/10 flex items-center justify-center text-stageRed shrink-0">📞</div>
+              <div class="space-y-1 text-charcoal/75">
+                <p><strong class="text-charcoal">Chủ tịch:</strong> Trương Ngọc Tường Vy (0989774782)</p>
+                <p><strong class="text-charcoal">Phó Chủ tịch:</strong> Hoàng Khánh Hà (0386728587)</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="text-xs text-charcoal/60 bg-white border border-charcoal/10 rounded-xl p-3.5 leading-relaxed">
+            💡 Nội dung bạn điền ở biểu mẫu bên cạnh sẽ được gửi thẳng đến hộp thư Gmail của CLB NPC để những người thành viên tận tuỵ, sẵn sàng phản hồi sớm nhất.
+          </p>
+        </div>
+
+        <!-- Cột Form liên hệ bên phải -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-charcoal/10 shadow-lg">
+          <form id="contactForm" novalidate class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="contactName" class="block text-sm font-semibold text-charcoal mb-1.5">Họ tên / Biệt danh <span class="text-stageRed">*</span></label>
+                <input
+                  type="text"
+                  id="contactName"
+                  placeholder="Nhập tên của bạn"
+                  class="w-full rounded-xl border border-charcoal/20 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-stageRed/40 focus:border-stageRed transition-all"
+                />
+                <p id="errName" class="text-xs text-stageRed font-medium mt-1.5 hidden"></p>
+              </div>
+              <div>
+                <label for="contactEmail" class="block text-sm font-semibold text-charcoal mb-1.5">Email hoặc Số điện thoại <span class="text-stageRed">*</span></label>
+                <input
+                  type="text"
+                  id="contactEmail"
+                  placeholder="email@vi-du.com hoặc 09xx..."
+                  class="w-full rounded-xl border border-charcoal/20 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-stageRed/40 focus:border-stageRed transition-all"
+                />
+                <p id="errEmail" class="text-xs text-stageRed font-medium mt-1.5 hidden"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="contactTopic" class="block text-sm font-semibold text-charcoal mb-1.5">Chủ đề liên hệ <span class="text-stageRed">*</span></label>
+              <select
+                id="contactTopic"
+                class="w-full rounded-xl border border-charcoal/20 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-stageRed/40 focus:border-stageRed transition-all"
+              >
+                <option value="">-- Chọn một chủ đề --</option>
+                <option value="Đăng ký tham gia CLB">Đăng ký tham gia CLB</option>
+                <option value="Đóng góp ý tưởng hoạt động">Đóng góp ý tưởng hoạt động</option>
+                <option value="Liên hệ Ban chủ nhiệm">Liên hệ Ban chủ nhiệm</option>
+                <option value="Khác">Khác</option>
+              </select>
+              <p id="errTopic" class="text-xs text-stageRed font-medium mt-1.5 hidden"></p>
+            </div>
+
+            <div>
+              <label for="contactContent" class="block text-sm font-semibold text-charcoal mb-1.5">Nội dung <span class="text-stageRed">*</span></label>
+              <textarea
+                id="contactContent"
+                rows="4"
+                placeholder="Bạn muốn nhắn nhủ điều gì với CLB NPC?"
+                class="w-full rounded-xl border border-charcoal/20 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-stageRed/40 focus:border-stageRed transition-all resize-y"
+              ></textarea>
+              <p id="errContent" class="text-xs text-stageRed font-medium mt-1.5 hidden"></p>
+            </div>
+
+            <button
+              type="submit"
+              id="contactSubmitBtn"
+              class="w-full py-3.5 rounded-full bg-stageRed text-white font-semibold shadow-md hover:bg-stageRed-dark transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              Gửi liên hệ
+            </button>
+
+            <div id="contactSubmitError" class="hidden rounded-2xl bg-red-50 border border-red-200 p-4 text-sm text-stageRed">
+              Có chút trục trặc khi kết nối. Bạn thử lại sau vài giây nhé!
+            </div>
+
+            <div id="contactSuccess" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-800 flex items-start gap-3">
+              <span class="text-lg leading-none">✅</span>
+              <div>
+                <strong class="block font-semibold">Đã gửi thành công!</strong>
+                Cảm ơn bạn đã liên hệ với CLB NPC. Những người thành viên tận tuỵ, sẵn sàng sẽ phản hồi bạn sớm nhất có thể.
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="bg-charcoal text-cream pt-14 pb-8 border-t-4 border-stageRed">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-stageRed overflow-hidden border-2 border-stageRed/60 shadow-sm shrink-0">
+              <img
+                src="IMG_2371.jpg"
+                alt="Logo CLB NPC"
+                class="w-full h-full object-cover"
+                onerror="this.onerror=null; this.src='https://placehold.co/80x80/B91C1C/FEF3C7?text=NPC';"
+              />
+            </div>
+            <span class="font-serif font-bold text-xl tracking-wide">CLB NPC</span>
+          </div>
+          <p class="text-warmGold/90 italic font-serif text-lg">
+            “Mọi vai diễn đều xứng đáng có một nơi để nghỉ ngơi.”
+          </p>
+          <p class="text-sm text-cream/65 leading-relaxed">
+            Nguyen Gia Thieu Psychology Club – Nơi bạn được lắng nghe, tôn trọng và đồng hành qua những năm tháng tuổi học trò nhiều cảm xúc.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <h4 class="font-semibold text-warmGold uppercase tracking-wider text-xs mb-3">Điều hướng nhanh</h4>
+          <a href="#loi-ich" class="block text-cream/70 hover:text-white transition-colors">Lợi ích</a>
+          <a href="#giai-bay" class="block text-cream/70 hover:text-white transition-colors">Gửi nỗi lòng</a>
+          <a href="#faq" class="block text-cream/70 hover:text-white transition-colors">Câu hỏi thường gặp</a>
+          <a href="#lien-he" class="block text-cream/70 hover:text-white transition-colors">Liên hệ</a>
+          <a
+            href="https://www.facebook.com/profile.php?id=61556005225496"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="block text-warmGold/90 hover:text-white transition-colors"
+          >
+            Facebook: Nguyen Gia Thieu Psychology Club
+          </a>
+        </div>
+
+        <div class="md:col-span-4 space-y-3 text-sm">
+          <h4 class="font-semibold text-warmGold uppercase tracking-wider text-xs">Hỗ trợ khẩn cấp</h4>
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 text-cream/80 leading-relaxed">
+            Nếu bạn đang trong tình huống khủng hoảng nghiêm trọng hoặc cảm thấy không an toàn ngay lúc này, hãy tìm đến người lớn đáng tin cậy hoặc gọi ngay:
+            <strong class="block text-warmGold text-base mt-2">Tổng đài Quốc gia bảo vệ trẻ em: 111</strong>
+            <span class="text-xs text-cream/60">(Miễn phí, trực 24/7 trên toàn quốc)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-xs text-cream/50">
+        © 2026 Nguyen Gia Thieu Psychology Club (CLB NPC). Mọi nội dung được xây dựng với sự tôn trọng và thấu cảm.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // 7. Gửi dữ liệu trực tiếp về Gmail CLB qua FormSubmit AJAX
+    const CLUB_EMAIL = "nguyengiathieupsychologyclub@gmail.com";
+
+    async function guiDuLieuVeGmail(duLieu, subject) {
+      const endpoint = `https://formsubmit.co/ajax/${CLUB_EMAIL}`;
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: subject,
+          _template: "table",
+          _captcha: "false",
+          ...duLieu
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error("Không thể gửi dữ liệu lúc này.");
+      }
+      return response.json();
+    }
+
+    // Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Luồng giãi bày 4 bước
+    const stepLabels = {
+      1: 'Bước 1 / 4: Chào mừng',
+      2: 'Bước 2 / 4: Lời nhắn của bạn',
+      3: 'Bước 3 / 4: Thông tin cá nhân (tùy chọn)',
+      4: 'Bước 4 / 4: Hoàn thành'
+    };
+
+    function goToStep(stepNumber) {
+      document.querySelectorAll('.step-panel').forEach(panel => panel.classList.remove('active'));
+      const target = document.getElementById(`step-${stepNumber}`);
+      if (target) target.classList.add('active');
+
+      const percent = stepNumber * 25;
+      document.getElementById('progressBar').style.width = `${percent}%`;
+      document.getElementById('stepLabel').textContent = stepLabels[stepNumber];
+      document.getElementById('stepPercent').textContent = `${percent}%`;
+    }
+
+    // Chọn cảm xúc
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('bg-stageRed');
+        btn.classList.toggle('text-white');
+        btn.classList.toggle('border-stageRed');
+        btn.classList.toggle('bg-cream');
+        btn.classList.toggle('text-charcoal');
+      });
+    });
+
+    // Bộ đếm ký tự
+    const messageInput = document.getElementById('messageInput');
+    const charCount = document.getElementById('charCount');
+    const messageError = document.getElementById('messageError');
+    const optionalInfoFields = document.getElementById('optionalInfoFields');
+
+    messageInput.addEventListener('input', () => {
+      charCount.textContent = `${messageInput.value.length} / 2000 ký tự`;
+      if (messageInput.value.trim().length > 0) {
+        messageError.classList.add('hidden');
+      }
+    });
+
+    // Điều hướng giữa các bước
+    document.getElementById('toStep2Btn').addEventListener('click', () => goToStep(2));
+
+    document.getElementById('toStep3Btn').addEventListener('click', () => {
+      if (messageInput.value.trim().length === 0) {
+        messageError.classList.remove('hidden');
+        messageInput.focus();
+        return;
+      }
+      goToStep(3);
+    });
+
+    document.querySelectorAll('.back-btn').forEach(btn => {
+      btn.addEventListener('click', () => goToStep(Number(btn.dataset.target)));
+    });
+
+    // Ẩn / hiện thông tin cá nhân tùy chọn
+    document.querySelectorAll('input[name="privacyMode"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        if (e.target.value === 'contactable') {
+          optionalInfoFields.classList.remove('hidden');
+        } else {
+          optionalInfoFields.classList.add('hidden');
+        }
+      });
+    });
+
+    // Gửi lời nhắn ở Bước 3 -> Bước 4
+    const submitConfessionBtn = document.getElementById('submitConfessionBtn');
+    const confessionSubmitError = document.getElementById('confessionSubmitError');
+    const senderEmailInput = document.getElementById('senderEmail');
+    const senderEmailError = document.getElementById('senderEmailError');
+
+    senderEmailInput.addEventListener('input', () => {
+      senderEmailError.classList.add('hidden');
+    });
+
+    submitConfessionBtn.addEventListener('click', async () => {
+      const randomCode = `NPC-${Math.floor(1000 + Math.random() * 9000)}`;
+      const selectedMoods = Array.from(document.querySelectorAll('.mood-btn.bg-stageRed'))
+        .map(btn => btn.dataset.mood)
+        .join(', ');
+      const replyStyleInput = document.querySelector('input[name="replyStyle"]:checked');
+      const privacyMode = document.querySelector('input[name="privacyMode"]:checked').value;
+
+      const senderName = privacyMode === 'contactable' ? document.getElementById('senderName').value.trim() : '';
+      const senderClass = privacyMode === 'contactable' ? document.getElementById('senderClass').value.trim() : '';
+      const senderEmail = privacyMode === 'contactable' ? senderEmailInput.value.trim() : '';
+      const senderContact = privacyMode === 'contactable' ? document.getElementById('senderContact').value.trim() : '';
+
+      senderEmailError.classList.add('hidden');
+      confessionSubmitError.classList.add('hidden');
+
+      if (privacyMode === 'contactable' && senderEmail) {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(senderEmail)) {
+          senderEmailError.textContent = 'Định dạng Gmail/Email chưa hợp lệ (ví dụ: tenban@gmail.com).';
+          senderEmailError.classList.remove('hidden');
+          senderEmailInput.focus();
+          return;
+        }
+      }
+
+      submitConfessionBtn.disabled = true;
+      const originalText = submitConfessionBtn.textContent;
+      submitConfessionBtn.textContent = 'Đang gửi lời nhắn...';
+
+      try {
+        await guiDuLieuVeGmail({
+          "Mã phiếu": randomCode,
+          "Cảm xúc hiện tại": selectedMoods || "Chưa chọn",
+          "Mong muốn phản hồi": replyStyleInput ? replyStyleInput.value : "Chỉ cần lắng nghe thôi",
+          "Nội dung lời nhắn": messageInput.value.trim(),
+          "Họ tên / Biệt danh": senderName || "Ẩn danh",
+          "Lớp": senderClass || "Không cung cấp",
+          "Gmail nhận hồi đáp": senderEmail || "Không cung cấp",
+          "Thông tin liên hệ": senderContact || "Không cung cấp"
+        }, `[CLB NPC] Lời nhắn mới - Mã phiếu ${randomCode}`);
+
+        document.getElementById('ticketCode').textContent = randomCode;
+        goToStep(4);
+      } catch (err) {
+        confessionSubmitError.textContent = 'Có chút trục trặc khi kết nối. Bạn thử lại sau vài giây nhé!';
+        confessionSubmitError.classList.remove('hidden');
+      } finally {
+        submitConfessionBtn.disabled = false;
+        submitConfessionBtn.textContent = originalText;
+      }
+    });
+
+    // Viết thêm lời nhắn khác
+    document.getElementById('writeAnotherBtn').addEventListener('click', () => {
+      messageInput.value = '';
+      charCount.textContent = '0 / 2000 ký tự';
+      document.getElementById('senderName').value = '';
+      document.getElementById('senderClass').value = '';
+      senderEmailInput.value = '';
+      senderEmailError.classList.add('hidden');
+      document.getElementById('senderContact').value = '';
+      document.querySelectorAll('.mood-btn.bg-stageRed').forEach(btn => {
+        btn.classList.remove('bg-stageRed', 'text-white', 'border-stageRed');
+        btn.classList.add('bg-cream', 'text-charcoal');
+      });
+      document.querySelector('input[name="privacyMode"][value="anonymous"]').checked = true;
+      optionalInfoFields.classList.add('hidden');
+      goToStep(1);
+    });
+
+    // Accordion FAQ
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(other => other.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Form Liên hệ & Validation
+    const contactForm = document.getElementById('contactForm');
+    const contactSubmitBtn = document.getElementById('contactSubmitBtn');
+    const contactSubmitError = document.getElementById('contactSubmitError');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let isValid = true;
+
+      const nameInput = document.getElementById('contactName');
+      const emailInput = document.getElementById('contactEmail');
+      const topicInput = document.getElementById('contactTopic');
+      const contentInput = document.getElementById('contactContent');
+
+      const errName = document.getElementById('errName');
+      const errEmail = document.getElementById('errEmail');
+      const errTopic = document.getElementById('errTopic');
+      const errContent = document.getElementById('errContent');
+      const successBox = document.getElementById('contactSuccess');
+
+      [errName, errEmail, errTopic, errContent, successBox, contactSubmitError].forEach(el => el.classList.add('hidden'));
+
+      if (nameInput.value.trim().length < 2) {
+        errName.textContent = 'Vui lòng nhập họ tên hoặc biệt danh của bạn (ít nhất 2 ký tự).';
+        errName.classList.remove('hidden');
+        isValid = false;
+      }
+
+      const contactVal = emailInput.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phoneRegex = /^(0|\+84)[0-9]{8,10}$/;
+      if (!contactVal) {
+        errEmail.textContent = 'Vui lòng nhập email hoặc số điện thoại để CLB có thể phản hồi.';
+        errEmail.classList.remove('hidden');
+        isValid = false;
+      } else if (!emailRegex.test(contactVal) && !phoneRegex.test(contactVal.replace(/\s/g, ''))) {
+        errEmail.textContent = 'Định dạng email hoặc số điện thoại chưa hợp lệ.';
+        errEmail.classList.remove('hidden');
+        isValid = false;
+      }
+
+      if (!topicInput.value) {
+        errTopic.textContent = 'Vui lòng chọn một chủ đề liên hệ.';
+        errTopic.classList.remove('hidden');
+        isValid = false;
+      }
+
+      if (contentInput.value.trim().length < 10) {
+        errContent.textContent = 'Nội dung hơi ngắn, bạn hãy viết thêm một chút (ít nhất 10 ký tự) nhé.';
+        errContent.classList.remove('hidden');
+        isValid = false;
+      }
+
+      if (isValid) {
+        contactSubmitBtn.disabled = true;
+        const originalBtnText = contactSubmitBtn.textContent;
+        contactSubmitBtn.textContent = 'Đang gửi liên hệ...';
+
+        try {
+          await guiDuLieuVeGmail({
+            "Họ tên / Biệt danh": nameInput.value.trim(),
+            "Email / Số điện thoại": contactVal,
+            "Chủ đề liên hệ": topicInput.value,
+            "Nội dung": contentInput.value.trim()
+          }, `[CLB NPC] Liên hệ mới - ${topicInput.value}`);
+
+          successBox.classList.remove('hidden');
+          contactForm.reset();
+        } catch (err) {
+          contactSubmitError.classList.remove('hidden');
+        } finally {
+          contactSubmitBtn.disabled = false;
+          contactSubmitBtn.textContent = originalBtnText;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
