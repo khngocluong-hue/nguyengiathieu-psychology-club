@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyen Gia Thieu Psychology Club</title>
+  <link rel="icon" type="image/jpeg" href="IMG_2371.jpg" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Phông chữ Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDFBF7',
+            stageRed: {
+              DEFAULT: '#B91C1C',
+              dark: '#991B1B',
+              soft: '#FEE2E2'
+            },
+            charcoal: {
+              DEFAULT: '#171717',
+              light: '#262626'
+            },
+            warmGold: '#FEF3C7'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Viền rèm rạp xiếc sọc đỏ - kem */
+    .circus-stripe-top {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #B91C1C 0px,
+        #B91C1C 28px,
+        #FEF3C7 28px,
+        #FEF3C7 56px
+      );
+    }
+
+    .circus-stripe-subtle {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(185, 28, 28, 0.035) 0px,
+        rgba(185, 28, 28, 0.035) 16px,
+        transparent 16px,
+        transparent 32px
+      );
+    }
+
+    /* Hiệu ứng lơ lửng nhẹ cho minh họa */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-9px) rotate(1deg); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Chuyển bước mượt mà cho khu vực giãi bày */
+    .step-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .step-panel.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hiệu ứng mở rộng FAQ */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease-out;
+    }
+    .faq-item.open .faq-content {
+      max-height: 320px;
+    }
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+
+<body class="bg-cream text-charcoal font-sans antialiased selection:bg-stageRed selection:text-white">
+
+  <!-- Dải rèm rạp xiếc trên cùng -->
+  <div class="h-2 w-full circus-stripe-top"></div>
+
+  <!-- 1. NAVBAR CỐ ĐỊNH -->
+  <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-charcoal/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <a href="#top" class="flex items-center gap-3 group min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-charcoal overflow-hidden border-2 border-stageRed/40 shadow-sm group-hover:border-stageRed group-hover:scale-105 transition-all duration-300 shrink-0">
+          <img
+            src="IMG_2371.jpg"
+            alt="Logo Nguyen Gia Thieu Psychology Club"
+            class="w-full h-full object-cover"
+            onerror="this.onerror=null; this.src='https://placehold.co/88x88/171717/FEF3C7?text=NGT';"
+          />
+        </div>
+        <div class="leading-tight min-w-0">
+          <span class="font-serif font-bold text-sm sm:text-lg tracking-wide text-charcoal block truncate">Nguyen Gia Thieu Psychology Club</span>
+          <span class="text-[11px] font-medium text-stageRed tracking-wider uppercase block">Không gian lắng nghe</span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/80 shrink-0">
+        <a href="#loi-ich" class="hover:text-stageRed transition-colors">Lợi ích</a>
+        <a href="#giai-bay" class="hover:text-stageRed transition-colors">Gửi nỗi lòng</a>
+        <a href="#faq" class="hover:text-stageRed transition-colors">FAQ</a>
+        <a href="#lien-he" class="hover:text-stageRed transition-colors">Liên hệ</a>
+      </nav>
+
+      <!-- CTA + Nút mở menu Mobile -->
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="#giai-bay" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.
